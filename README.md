@@ -355,16 +355,6 @@ expense-app/
 - [ ] Push notifications for budget overspend alerts
 ## 📈 Roadmap — What's coming next
 
-### 🔥 High Impact — Game Changers
-
-| Feature | Description |
-|---|---|
-| 📧 **Gmail Receipt Auto-Import** | Connect Gmail API → scan order confirmations from Amazon, Swiggy, Zomato, Flipkart, Myntra → auto-extract amount, category, date → log expenses with zero typing |
-| 📱 **UPI/SMS Transaction Parsing** | Read SMS notifications from GPay, PhonePe, Paytm, bank alerts → auto-log every UPI transaction in real-time |
-| 🏦 **Bank Statement Import** | Upload CSV/PDF bank statements → AI parses and categorizes every transaction → bulk import months of expenses in seconds |
-| 🧾 **Receipt OCR Scanning** | Photograph any receipt → Tesseract/Google Vision extracts store name, items, total, date → auto-logged |
-| 🤖 **AI Financial Advisor** | Gemini-powered insights: *"You spent 40% more on food this month. Here's how to save ₹3,000 next month."* Personalized tips based on spending patterns |
-
 ### 📊 Analytics & Intelligence
 
 | Feature | Description |
