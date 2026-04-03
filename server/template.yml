@@ -1,0 +1,295 @@
+#Header section
+
+# "Transform" tells AWS you're using SAM
+# Without it, this becomes plain CloudFormation
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Expense Tracker - React + Lambda + DynamoDB (Custom Auth)
+
+Globals:
+  Function:
+    Runtime: nodejs18.x
+    Timeout: 50
+    MemorySize: 128
+    CodeUri: .
+    Environment:
+      Variables:
+        USERS_TABLE: UsersTable
+        EXPENSES_TABLE: ExpensesTable
+        CATALOG_TABLE: CatalogTable
+        BUDGETS_TABLE: BudgetsTable
+        JWT_SECRET: your-secure-jwt-secret-key-change-this-in-production
+
+# Resources: This is where you define:
+  # Lambda functions
+  # DynamoDB tables
+  # API Gateway
+  # S3 buckets, etc...
+Resources:
+
+  ### --------------------
+  ### API GATEWAY
+  ### --------------------
+  ExpenseApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins:
+          - "*"
+        AllowHeaders:
+          - Authorization
+          - Content-Type
+        AllowMethods:
+          - GET
+          - POST
+          - PUT
+          - DELETE
+
+  ### --------------------
+  ### USER LAMBDA (Auth)
+  ### --------------------
+  AuthFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: src/auth.handler
+      Events:
+        RegisterApi:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref ExpenseApi
+            Path: /auth/register
+            Method: POST
+        LoginApi:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref ExpenseApi
+            Path: /auth/login
+            Method: POST
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref UsersTable
+
+  UserFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: src/user.handler
+      Events:
+        GetUserProfileApi:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref ExpenseApi
+            Path: /user/profile
+            Method: GET
+        ChangePasswordApi:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref ExpenseApi
+            Path: /user/changePassword
+            Method: POST
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref UsersTable
+
+  SampleFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: src/sample.handler
+      Events:
+        SampleApi:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref ExpenseApi
+            Path: /sample
+            Method: GET
+
+  ### --------------------
+  ### EXPENSE LAMBDA
+  ### --------------------
+  ExpenseFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: src/expenses.handler
+      Events:
+        GetExpensesApi:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref ExpenseApi
+            Path: /getExpenses
+            Method: POST
+        CreateExpenseApi:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref ExpenseApi
+            Path: /expenses
+            Method: POST
+        UpdateExpenseApi:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref ExpenseApi
+            Path: /expenses
+            Method: PUT
+        DeleteExpenseApi:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref ExpenseApi
+            Path: /expenses
+            Method: DELETE
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref ExpensesTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref CatalogTable
+  CatalogFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: src/catalog.handler
+      Events:
+        GetCatalogApi:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref ExpenseApi
+            Path: /catalog
+            Method: GET
+        CreateCatalogApi:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref ExpenseApi
+            Path: /addCatalog
+            Method: POST
+        UpdateCatalogApi:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref ExpenseApi
+            Path: /updateCatalog
+            Method: PUT
+        DeleteCatalogApi:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref ExpenseApi
+            Path: /deleteCatalog
+            Method: DELETE
+      Policies:
+      - DynamoDBCrudPolicy:
+          TableName: !Ref CatalogTable
+
+  ### --------------------
+  ### BUDGET LAMBDA
+  ### --------------------
+  BudgetFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: src/budgets.handler
+      Events:
+        GetBudgetApi:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref ExpenseApi
+            Path: /getBudget
+            Method: POST
+        CreateBudgetApi:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref ExpenseApi
+            Path: /createBudget
+            Method: POST
+        UpdateBudgetApi:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref ExpenseApi
+            Path: /updateBudget
+            Method: PUT
+        DeleteBudgetApi:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref ExpenseApi
+            Path: /deleteBudget
+            Method: DELETE
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref BudgetsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref ExpensesTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref CatalogTable
+
+  ### --------------------
+  ### BEDROCK AI LAMBDA
+  ### --------------------
+  BedrockParserFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: src/aiParser.handler
+      Events:
+        ParseExpenseApi:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref ExpenseApi
+            Path: /ai/parse-expense
+            Method: POST
+
+      Policies:
+        - Statement:
+            Effect: Allow
+            Action:
+              - bedrock:InvokeModel
+            Resource: arn:aws:bedrock:*::foundation-model/anthropic.claude-3-haiku-20240307-v1:0
+
+  ### --------------------
+  ### DYNAMODB TABLES
+  ### --------------------
+  UsersTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: UsersTable
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: userId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: userId
+          KeyType: HASH
+
+  BudgetsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: BudgetsTable
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: budgetId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: budgetId
+          KeyType: HASH
+
+  ExpensesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: ExpensesTable
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: expenseId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: expenseId
+          KeyType: HASH
+
+  CatalogTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: CatalogTable
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: PK
+          AttributeType: S
+        - AttributeName: SK
+          AttributeType: S
+      KeySchema:
+        - AttributeName: PK
+          KeyType: HASH
+        - AttributeName: SK
+          KeyType: RANGE
+
+Outputs:
+  ApiUrl:
+    Description: API Gateway endpoint
+    Value: !Sub "https://${ExpenseApi}.execute-api.${AWS::Region}.amazonaws.com"

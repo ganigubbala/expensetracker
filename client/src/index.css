@@ -1,0 +1,340 @@
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #000 !important;
+  color: #fff !important;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* ===== UBER DARK THEME ===== */
+
+/* Ant Design Layout */
+.ant-layout,
+.ant-layout-content {
+  background: #000 !important;
+}
+
+.ant-layout-header {
+  background: #0d0d0d !important;
+  border-bottom: 1px solid #222 !important;
+}
+
+/* Ant Design Cards */
+.ant-card {
+  background: #141414 !important;
+  border-color: #222 !important;
+  color: #fff !important;
+}
+
+.ant-card-head {
+  background: #141414 !important;
+  border-bottom: 1px solid #222 !important;
+  color: #fff !important;
+}
+
+.ant-card-head-title {
+  color: #fff !important;
+}
+
+.ant-card-body {
+  color: #fff !important;
+}
+
+/* Ant Design Table */
+.ant-table {
+  background: #141414 !important;
+  color: #e0e0e0 !important;
+}
+
+.ant-table-thead > tr > th,
+.ant-table-thead > tr > td {
+  background: #1a1a1a !important;
+  color: #aaa !important;
+  border-bottom: 1px solid #222 !important;
+}
+
+.ant-table-tbody > tr > td {
+  border-bottom: 1px solid #1a1a1a !important;
+  color: #e0e0e0 !important;
+}
+
+.ant-table-tbody > tr:hover > td {
+  background: #1a1a1a !important;
+}
+
+.ant-table-cell {
+  background: transparent !important;
+}
+
+/* Ant Design Modal */
+.ant-modal-content {
+  background: #1a1a1a !important;
+  color: #fff !important;
+}
+
+.ant-modal-header {
+  background: #1a1a1a !important;
+  border-bottom: 1px solid #333 !important;
+}
+
+.ant-modal-title {
+  color: #fff !important;
+}
+
+.ant-modal-close-x {
+  color: #fff !important;
+}
+
+/* Ant Design DatePicker */
+.ant-picker {
+  background: #1a1a1a !important;
+  border-color: #333 !important;
+  color: #fff !important;
+}
+
+.ant-picker input {
+  color: #fff !important;
+}
+
+.ant-picker-suffix,
+.ant-picker-clear {
+  color: #888 !important;
+}
+
+.ant-picker-dropdown {
+  background: #1a1a1a !important;
+}
+
+.ant-picker-panel-container {
+  background: #1a1a1a !important;
+}
+
+.ant-picker-header,
+.ant-picker-header button {
+  color: #fff !important;
+}
+
+.ant-picker-content th,
+.ant-picker-content td {
+  color: #ccc !important;
+}
+
+.ant-picker-cell-in-view .ant-picker-cell-inner {
+  color: #fff !important;
+}
+
+/* Ant Design Select */
+.ant-select-selector {
+  background: #1a1a1a !important;
+  border-color: #333 !important;
+  color: #fff !important;
+}
+
+.ant-select-selection-item {
+  color: #fff !important;
+}
+
+.ant-select-dropdown {
+  background: #1a1a1a !important;
+}
+
+.ant-select-item {
+  color: #fff !important;
+}
+
+.ant-select-item-option-active {
+  background: #333 !important;
+}
+
+.ant-select-item-option-selected {
+  background: #222 !important;
+}
+
+/* Ant Design Input */
+.ant-input,
+.ant-input-number,
+.ant-input-number-input {
+  background: #1a1a1a !important;
+  border-color: #333 !important;
+  color: #fff !important;
+}
+
+.ant-input::placeholder,
+.ant-input-number-input::placeholder {
+  color: #666 !important;
+}
+
+/* Ant Design Tabs */
+.ant-tabs-tab {
+  color: #888 !important;
+}
+
+.ant-tabs-tab-active .ant-tabs-tab-btn {
+  color: #fff !important;
+}
+
+.ant-tabs-ink-bar {
+  background: #fff !important;
+}
+
+/* Ant Design Menu */
+.ant-menu-dark,
+.ant-menu-dark .ant-menu-sub {
+  background: #0d0d0d !important;
+}
+
+/* Ant Design Popconfirm / Popover */
+.ant-popover-inner {
+  background: #1a1a1a !important;
+  color: #fff !important;
+}
+
+.ant-popover-title {
+  color: #fff !important;
+}
+
+.ant-popover-inner-content {
+  color: #ccc !important;
+}
+
+.ant-popconfirm-message-title {
+  color: #fff !important;
+}
+
+/* Ant Design Descriptions */
+.ant-descriptions {
+  color: #fff !important;
+}
+
+.ant-descriptions-item-label {
+  background: #1a1a1a !important;
+  color: #aaa !important;
+  border-color: #333 !important;
+}
+
+.ant-descriptions-item-content {
+  background: #141414 !important;
+  color: #fff !important;
+  border-color: #333 !important;
+}
+
+.ant-descriptions-view {
+  border-color: #333 !important;
+}
+
+/* Ant Design Dropdown */
+.ant-dropdown-menu {
+  background: #1a1a1a !important;
+}
+
+.ant-dropdown-menu-item,
+.ant-dropdown-menu-item-group-title {
+  color: #fff !important;
+}
+
+.ant-dropdown-menu-item:hover {
+  background: #333 !important;
+}
+
+/* Ant Design Message */
+.ant-message-notice-content {
+  background: #1a1a1a !important;
+  color: #fff !important;
+}
+
+/* Bootstrap overrides for dark theme */
+.btn-outline-dark {
+  color: #fff !important;
+  border-color: #555 !important;
+}
+
+.btn-outline-dark:hover {
+  background: #333 !important;
+  color: #fff !important;
+}
+
+.form-control,
+.input-group-text {
+  background-color: #1a1a1a !important;
+  border-color: #333 !important;
+  color: #fff !important;
+}
+
+.form-control::placeholder {
+  color: #666 !important;
+}
+
+.form-control:focus {
+  background-color: #1a1a1a !important;
+  color: #fff !important;
+  border-color: #555 !important;
+  box-shadow: none !important;
+}
+
+.form-check-label {
+  color: #ccc !important;
+}
+
+.form-label {
+  color: #ccc !important;
+}
+
+/* Scrollbar dark */
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* HR */
+hr {
+  border-color: #333 !important;
+  opacity: 0.5;
+}
+
+/* Links */
+a {
+  color: #4dabf7 !important;
+}
+
+a:hover {
+  color: #74c0fc !important;
+}
+
+/* Bootstrap Modal (ChangePassword uses react-bootstrap Modal) */
+.modal-content {
+  background-color: #1a1a1a !important;
+  color: #fff !important;
+  border-color: #333 !important;
+}
+
+.modal-header {
+  border-bottom-color: #333 !important;
+}
+
+.modal-footer {
+  border-top-color: #333 !important;
+}
+
+.modal-title {
+  color: #fff !important;
+}
+
+.btn-close {
+  filter: invert(1) !important;
+}
+
+/* Recharts label text */
+.recharts-text.recharts-pie-label-text {
+  fill: #ccc !important;
+}
+
+.recharts-label {
+  fill: #ccc !important;
+}

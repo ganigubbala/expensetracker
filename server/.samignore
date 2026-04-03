@@ -1,0 +1,8 @@
+# .samignore
+node_modules/
+.git/
+.aws-sam/
+frontend/
+tests/
+*.md
+.env

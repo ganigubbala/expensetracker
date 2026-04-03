@@ -1,0 +1,63 @@
+.login-page {
+    width: 100%;
+    background: #000;
+}
+
+/* .login-left-section {
+    height: 100vh;
+    background: url("../../../public/expense-tracker-image.png");
+    background-size: cover;
+    width: 100%;
+    display: flex;
+    align-items: center;
+} */
+
+.login-left-section {
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+        url("../../../public/expense-tracker-image.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* @media (max-width: 576px) {
+    .login-left-section {
+        display: none;
+    }
+} */
+
+.login-signup-container {
+    padding: 60px;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-form {
+    /* padding: 40px;
+    max-height: 650px;
+    overflow-y: scroll; */
+
+    padding: 40px;
+    max-width: 340px;
+    border: 2px solid #333;
+    border-radius: 40px;
+    max-height: 650px;
+    overflow-y: scroll;
+    background: #0d0d0d !important;
+    color: #fff;
+}
+
+
+.input-group-text {
+    color: #fff;
+    background-color: #1a1a1a;
+    border-color: #333;
+}
